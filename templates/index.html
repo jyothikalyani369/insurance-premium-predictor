@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insurance Premium Predictor</title>
+<style>
+  body{font-family:system-ui,Arial,sans-serif;max-width:480px;margin:30px auto;padding:0 16px;background:#f5f7fa;color:#1d2733}
+  h1{font-size:1.5rem} form{background:#fff;padding:20px;border-radius:12px;box-shadow:0 1px 6px #0002}
+  label{display:block;margin:12px 0 4px;font-weight:600;font-size:.9rem}
+  input,select{width:100%;padding:10px;border:1px solid #c5ccd6;border-radius:8px;font-size:1rem;box-sizing:border-box}
+  button{margin-top:18px;width:100%;padding:12px;border:0;border-radius:8px;background:#1b5fd1;color:#fff;font-size:1rem;cursor:pointer}
+  #result{margin-top:18px;padding:16px;border-radius:10px;background:#e8f1ff;font-size:1.2rem;text-align:center;display:none}
+  #result.error{background:#ffe8e8;color:#a00;font-size:1rem}
+  small{color:#5b6775}
+</style>
+</head>
+<body>
+<h1>🏥 Insurance Premium Predictor</h1>
+<form id="f">
+  <label>Age</label><input name="age" type="number" min="18" max="100" value="30" required>
+  <label>Sex</label><select name="sex"><option>male</option><option>female</option></select>
+  <label>BMI</label><input name="bmi" type="number" step="0.1" value="26.5" required>
+  <label>Children</label><input name="children" type="number" min="0" max="10" value="0" required>
+  <label>Smoker</label><select name="smoker"><option>no</option><option>yes</option></select>
+  <label>Region</label>
+  <select name="region"><option>northeast</option><option>northwest</option><option>southeast</option><option>southwest</option></select>
+  <button type="submit">Predict premium</button>
+</form>
+<div id="result"></div>
+{% if metrics %}
+<p><small>Model: {{ metrics.best_model }} &middot;
+{% for r in metrics.results if r.model == metrics.best_model %}R² = {{ r.R2 }}, MAE = {{ r.MAE }}{% endfor %}</small></p>
+{% endif %}
+<script>
+document.getElementById('f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const box = document.getElementById('result');
+  const body = Object.fromEntries(new FormData(e.target));
+  try {
+    const res = await fetch('/predict', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+    const data = await res.json();
+    box.className = res.ok ? '' : 'error';
+    box.textContent = res.ok ? 'Estimated yearly premium: ' + data.premium.toLocaleString() : data.error;
+  } catch (err) { box.className = 'error'; box.textContent = 'Could not reach the server.'; }
+  box.style.display = 'block';
+});
+</script>
+</body>
+</html>

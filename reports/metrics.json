@@ -1,0 +1,30 @@
+{
+  "best_model": "XGBoost (tuned)",
+  "results": [
+    {
+      "model": "Linear Regression",
+      "R2": 0.8856,
+      "MAE": 2183.6,
+      "RMSE": 3709.58
+    },
+    {
+      "model": "Random Forest",
+      "R2": 0.8808,
+      "MAE": 2309.4,
+      "RMSE": 3787.77
+    },
+    {
+      "model": "XGBoost (tuned)",
+      "R2": 0.8859,
+      "MAE": 2187.5,
+      "RMSE": 3705.39
+    }
+  ],
+  "best_xgb_params": {
+    "model__subsample": 0.85,
+    "model__n_estimators": 300,
+    "model__max_depth": 2,
+    "model__learning_rate": 0.05,
+    "model__colsample_bytree": 0.7
+  }
+}

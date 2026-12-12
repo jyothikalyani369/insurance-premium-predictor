@@ -1,0 +1,8 @@
+pandas
+numpy
+scikit-learn>=1.4
+xgboost>=2.0
+flask>=3.0
+joblib
+matplotlib
+pytest
